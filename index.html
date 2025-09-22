@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>walaJR Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#home">
+                <i class="fas fa-gamepad me-2"></i>walaJR Store
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos">Productos</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Categorías
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="filtrarPorCategoria('Juego digital')">Juegos digitales</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="filtrarPorCategoria('Juego físico')">Juegos físicos</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="mostrarTodosLosProductos()">Todos los productos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-light position-relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        Carrito
+                        <span id="cart-count" class="badge-custom">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección HERO -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="display-4 mb-4">Bienvenido a walaJR Store</h1>
+            <p class="lead mb-4">Los mejores videojuegos digitales y físicos al mejor precio</p>
+            <a href="#productos" class="btn btn-light btn-lg">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- Sección de productos -->
+    <section id="productos" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestros Productos</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar productos..." id="searchInput">
+                        <button class="btn btn-outline-primary" onclick="buscarProductos()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <select class="form-select" id="categoryFilter" onchange="filtrarProductos()">
+                        <option value="">Todas las categorías</option>
+                        <option value="Juego digital">Juegos digitales</option>
+                        <option value="Juego físico">Juegos físicos</option>
+                    </select>
+                </div>
+            </div>
+            <div id="loading" class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+            <div id="productos-container" class="row"></div>
+            <div id="no-products" class="text-center mt-4" style="display: none;">
+                <p class="text-muted">No se encontraron productos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Contacto</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <form id="contactForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="nombre" class="form-label">Nombre *</label>
+                                        <input type="text" class="form-control" id="nombre" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="asunto" class="form-label">Asunto *</label>
+                                    <input type="text" class="form-control" id="asunto" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mensaje" class="form-label">Mensaje *</label>
+                                    <textarea class="form-control" id="mensaje" rows="5" required></textarea>
+                                </div>
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrito lateral -->
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0">Mi Carrito</h5>
+                <button class="btn btn-outline-secondary btn-sm" onclick="toggleCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <strong>Total: $<span id="cart-total">0</span></strong>
+                </div>
+                <button class="btn btn-success w-100 mb-2" id="checkout-btn" onclick="procesarCompra()">
+                    <i class="fas fa-credit-card me-2"></i>Proceder al Pago
+                </button>
+                <button class="btn btn-outline-danger w-100" onclick="limpiarCarrito()">
+                    <i class="fas fa-trash me-2"></i>Vaciar Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-gamepad me-2"></i>walaJR Store</h5>
+                    <p>Tu tienda de confianza para los mejores videojuegos digitales y físicos.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6>Contacto</h6>
+                    <p class="mb-1"><i class="fas fa-envelope me-2"></i>contacto@walajr.com</p>
+                    <p class="mb-1"><i class="fas fa-phone me-2"></i>+56 9 1234 5678</p>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>Santiago, Chile</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6>Síguenos</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2025 walaJR Store. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
